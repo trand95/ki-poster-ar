@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Modellansicht</title>
+<style>html,body,#raum{margin:0;width:100%;height:100%;overflow:hidden}#raum{position:relative;isolation:isolate;touch-action:none}canvas{display:block;touch-action:none}#raum>div{pointer-events:none}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/renderers/CSS3DRenderer.js":"./vendor/CSS3DRenderer.js"}}</script></head><body><div id="raum" role="img" aria-label="Räumliche Ansicht der gewählten Station"></div>
+<script type="module">import('./szene.js').catch(()=>parent.postMessage({type:'failed'},location.origin));</script></body></html>

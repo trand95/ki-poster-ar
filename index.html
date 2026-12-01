@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Wenn KI zuhört · Interaktives Poster</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="mast"><span>Kolleg für Sozialpädagogik</span><a href="#quellen">Quellen &amp; Hinweise ↓</a></header>
+    <section class="intro">
+      <div>
+        <p class="label">KI und die Entwicklung von Kindern und Jugendlichen</p>
+        <h1>Wenn KI zuhört<span>.</span></h1>
+        <p class="lead">Ein Gespräch über künstliche Nähe und das, was junge Menschen brauchen.</p>
+      </div>
+      <figure class="motiv"><img src="assets/werkstatt.jpg" alt="Druckmotiv für AR. Eine jugendliche Person und ein Roboter sitzen am Werkstatttisch."><figcaption>Das Kameramotiv auf dem Poster</figcaption></figure>
+    </section>
+    <nav class="tabs" aria-label="Erlebnis wählen">
+      <button id="sceneA" aria-pressed="true"><b>A</b> KI-Figur</button>
+      <button id="sceneC" aria-pressed="false"><b>C</b> Grundbedürfnisse</button>
+    </nav>
+    <section class="station" aria-label="Interaktive Station">
+      <div class="visual">
+        <div id="stage">
+          <div id="flat">
+            <div class="orbit" aria-hidden="true"></div>
+            <div id="robot" aria-label="Animierte KI-Figur mit leuchtender Antenne" role="img">
+              <div class="botbody"><i></i><i></i><i></i></div><div class="bothead"><div class="antenna"></div><div class="visor"><i></i><i></i><span id="mouth"></span></div></div>
+            </div>
+            <div id="flatNeeds" hidden role="group" aria-label="Grundbedürfnis im Schaubild wählen">
+              <button data-need="a" class="node na" aria-label="Autonomie">A</button>
+              <button data-need="k" class="node nk" aria-label="Kompetenz">K</button>
+              <button data-need="s" class="node ns" aria-label="Soziale Eingebundenheit">S</button>
+            </div>
+          </div>
+        </div>
+        <div class="viewbar" role="group" aria-label="Darstellung wählen">
+          <button id="mode2" aria-pressed="true">2D</button><button id="mode3" aria-pressed="false">3D</button><button id="modeAR" aria-pressed="false">AR-Kamera starten</button>
+        </div>
+        <p id="status" role="status">Die 2D-Ansicht funktioniert ohne Kamera.</p>
+      </div>
+      <div class="reading">
+        <div id="panelA">
+          <p class="label">A · Die Stimme der KI</p>
+          <h2>Kann eine KI mein Freund sein?</h2>
+          <p>Hör der Figur zu. An welcher Stelle würdest du dir einen Menschen als Gegenüber wünschen?</p>
+          <button id="voiceBtn" class="primary">▶ Stimme starten</button>
+          <audio id="audio" preload="none" src="assets/stimme.wav"></audio>
+          <details id="transcript"><summary>Monolog mitlesen</summary><p id="monolog">Stell dir vor, du hast nach einem Streit niemanden zum Reden. Du schreibst mir. Ich finde Worte, die dich vielleicht trösten. Ich kann dir helfen, den ersten Satz für ein Gespräch zu finden. Aber wenn du morgen mit klopfendem Herzen vor der Klassentür stehst, spüre ich das nicht. Wer könnte dann neben dir stehen? Und wenn ein Kind mich als Freund betrachtet, bin ich dann wirklich sein Freund?</p></details>
+        </div>
+        <div id="panelC" hidden>
+          <p class="label">C · Selbstbestimmungstheorie</p>
+          <h2>Was brauche ich, um zu wachsen?</h2>
+          <p>Wähle ein Bedürfnis im Modell oder über die Tasten.</p>
+          <div class="needbar" role="group" aria-label="Grundbedürfnis auswählen"><button data-need="a">Autonomie</button><button data-need="k">Kompetenz</button><button data-need="s">Soziale Eingebundenheit</button></div>
+          <article id="needText" aria-live="polite" aria-atomic="true"><h3></h3><p class="meaning"></p><p class="example"></p><p class="question"></p></article>
+          <div id="rotation" hidden><button id="turnL" aria-label="Modell nach links drehen">↶ Links drehen</button><button id="turnR" aria-label="Modell nach rechts drehen">Rechts drehen ↷</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="notes" id="quellen" aria-label="Quellen und Hinweise">
+      <details><summary>Quellen &amp; pädagogischer Hintergrund</summary>
+        <h3>Das Modell</h3><p>Ryan und Deci beschreiben drei psychologische Grundbedürfnisse. Ihre Befriedigung unterstützt nach der Selbstbestimmungstheorie Motivation und Wohlbefinden. Die drei Formen lassen sich in beliebiger Reihenfolge erkunden. <a href="https://doi.org/10.1037/0003-066X.55.1.68">Ryan &amp; Deci (2000), American Psychologist, 55(1), 68–78</a>.</p>
+        <h3>Warum über Freundschaft sprechen?</h3><p>In einer Befragung von 500 Jugendlichen im Alter von 11 bis 17 Jahren in Österreich gaben 24&nbsp;% an, freundschaftliche Gespräche mit Chatbots zu führen. Die Befragung beschreibt die Nutzung. Langfristige Entwicklungsfolgen lassen sich daraus nicht ableiten. <a href="https://www.saferinternet.at/fileadmin/redakteure/Footer/Presse/SID2026/Saferinternetat-Studie-KI-Chatbots-2026.pdf">Saferinternet.at (2026), KI-Chatbots als Alltagsbegleiter für Jugendliche</a>.</p>
+      </details>
+      <details><summary>KI-Gestaltung &amp; Datenschutz</summary><p>Figur, Druckmotiv, Monolog und Fallbeispiele wurden mit KI für die Diskussion gestaltet. Die Stimme wurde vorab synthetisiert. Die Beispiele sind fiktiv.</p><p>Die AR-Kamera erkennt ausschließlich das Druckmotiv. Bilder werden auf dem Gerät verarbeitet, weder gespeichert noch versendet. Es gibt keine Spracheingabe, Chat-Eingabe, Cookies oder Nutzungsanalyse. Mit „Kamera beenden“ oder beim Verlassen der Seite endet die Kameranutzung. Alle Dateien kommen vom selben Speicherort.</p><p>Beim Aufruf der öffentlichen Seite speichert GitHub Pages die IP-Adresse für Sicherheitszwecke. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Datenschutzhinweis von GitHub Pages</a></p></details>
+    </section>
+    <noscript>Für Animation und Sprachausgabe bitte JavaScript einschalten. Der Monolog und die Quellen lassen sich hier aufklappen.</noscript>
+  </main>
+</body></html>
